@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baca Awan — Nowcasting dari Langit</title>
+    <meta
+      name="description"
+      content="Baca peluang hujan 0-3 jam ke depan dari bentuk awan, perubahan langit, dan angin."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav>
+        <strong>Baca Awan</strong>
+        <span id="clock">--:-- WIB</span>
+      </nav>
+      <div class="hero-copy">
+        <p class="eyebrow">Nowcasting buat Bakti Jaya, Setu</p>
+        <h1>Langitnya lagi ngomong apa?</h1>
+        <p>
+          Pilih tanda yang kamu lihat sekarang. Baca Awan mengubahnya jadi skor
+          peluang hujan 0-3 jam ke depan, lengkap dengan alasannya.
+        </p>
+      </div>
+      <div class="cloud cloud-one" aria-hidden="true"></div>
+      <div class="cloud cloud-two" aria-hidden="true"></div>
+      <div class="cloud cloud-three" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <form id="observation-form" class="panel">
+        <section>
+          <h2>1. Bentuk awan</h2>
+          <div class="choice-grid" data-name="cloudType">
+            <label><input type="radio" name="cloudType" value="clear" /> Langit bersih</label>
+            <label><input type="radio" name="cloudType" value="cumulus-small" checked /> Cumulus kecil</label>
+            <label><input type="radio" name="cloudType" value="cumulus-growing" /> Cumulus membesar</label>
+            <label><input type="radio" name="cloudType" value="congestus" /> Menjulang seperti kembang kol</label>
+            <label><input type="radio" name="cloudType" value="cumulonimbus" /> Cumulonimbus gelap</label>
+            <label><input type="radio" name="cloudType" value="nimbostratus" /> Lapisan abu-abu rata</label>
+            <label><input type="radio" name="cloudType" value="stratocumulus" /> Gumpalan rendah berlapis</label>
+            <label><input type="radio" name="cloudType" value="cirrus" /> Cirrus tipis berserat</label>
+          </div>
+        </section>
+
+        <section>
+          <h2>2. Perubahan langit</h2>
+          <div class="two-columns">
+            <label class="field">
+              Sejak pengamatan terakhir
+              <select name="growth">
+                <option value="shrinking">Awan menyusut / pecah</option>
+                <option value="stable" selected>Relatif stabil</option>
+                <option value="growing">Terus membesar</option>
+                <option value="growing-fast">Membesar dengan cepat</option>
+              </select>
+            </label>
+            <label class="field">
+              Warna dasar awan
+              <select name="darkness">
+                <option value="light" selected>Masih terang</option>
+                <option value="medium">Mulai menggelap</option>
+                <option value="dark">Gelap</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <h2>3. Angin dan udara</h2>
+          <label class="field range-field">
+            <span>Kecepatan angin perkiraan <strong id="wind-output">15 km/jam</strong></span>
+            <input id="wind-speed" name="windSpeed" type="range" min="0" max="70" value="15" />
+            <small id="wind-guide">Daun dan ranting kecil bergerak terus.</small>
+          </label>
+          <div class="two-columns">
+            <label class="field">
+              Arah angin datang dari
+              <select name="windDirection">
+                <option>Barat</option>
+                <option>Barat laut</option>
+                <option>Utara</option>
+                <option>Timur laut</option>
+                <option>Timur</option>
+                <option>Tenggara</option>
+                <option>Selatan</option>
+                <option>Barat daya</option>
+              </select>
+            </label>
+            <label class="field">
+              Perubahan angin
+              <select name="windShift">
+                <option value="steady" selected>Relatif tetap</option>
+                <option value="changing">Berubah-ubah</option>
+                <option value="sudden-cold">Mendadak berubah dan dingin</option>
+              </select>
+            </label>
+            <label class="field">
+              Rasa udara
+              <select name="humidity">
+                <option value="dry">Kering</option>
+                <option value="normal" selected>Biasa saja</option>
+                <option value="muggy">Pengap</option>
+                <option value="very-muggy">Sangat pengap</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <h2>4. Tanda tambahan</h2>
+          <div class="choice-grid">
+            <label><input type="checkbox" name="signs" value="anvil" /> Puncak menyebar seperti landasan</label>
+            <label><input type="checkbox" name="signs" value="scud" /> Awan rendah hitam bergerak cepat</label>
+            <label><input type="checkbox" name="signs" value="virga" /> Tirai hujan menggantung</label>
+            <label><input type="checkbox" name="signs" value="halo" /> Matahari / bulan berhalo</label>
+            <label><input type="checkbox" name="signs" value="thunder" /> Terdengar guntur</label>
+          </div>
+        </section>
+
+        <button type="submit">Simpan pengamatan</button>
+      </form>
+
+      <aside class="panel result" aria-live="polite">
+        <p class="eyebrow">Skor hujan 0-3 jam</p>
+        <div class="score-row">
+          <strong id="score">--</strong>
+          <span>/100</span>
+        </div>
+        <div class="meter"><div id="meter-fill"></div></div>
+        <h2 id="verdict">Menghitung...</h2>
+        <p id="advice"></p>
+        <h3>Kenapa?</h3>
+        <ul id="reasons"></ul>
+        <p class="note">
+          Ini alat belajar nowcasting, bukan pengganti peringatan resmi BMKG.
+          Kalau ada petir, keselamatan tetap nomor satu.
+        </p>
+      </aside>
+
+      <section class="panel schedule">
+        <h2>Jadwal foto langit</h2>
+        <p>Foto ke arah yang sama, lalu bandingkan apakah awannya membesar, stabil, atau bubar.</p>
+        <div id="schedule-list" class="schedule-list"></div>
+      </section>
+
+      <section class="panel history">
+        <div class="history-head">
+          <h2>Riwayat pengamatan</h2>
+          <button id="clear-history" type="button" class="secondary">Hapus riwayat</button>
+        </div>
+        <div id="history-list"></div>
+      </section>
+    </main>
+
+    <footer>Dibuat buat belajar membaca langit, satu awan dalam satu waktu.</footer>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
