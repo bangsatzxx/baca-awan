@@ -6,6 +6,8 @@ Proyek ini dimulai dari pengamatan langit di Bakti Jaya, Setu, Tangerang Selatan
 
 ## Fitur
 
+- Pilih lokasi cepat, cari kota/kecamatan, atau pakai GPS
+- Data cuaca pendukung dari Open-Meteo untuk lokasi terpilih
 - Skor peluang hujan 0-100
 - Penjelasan alasan di balik skor
 - Panduan memperkirakan kecepatan angin dari pohon dan benda di sekitar

@@ -17,7 +17,7 @@
         <span id="clock">--:-- WIB</span>
       </nav>
       <div class="hero-copy">
-        <p class="eyebrow">Nowcasting buat Bakti Jaya, Setu</p>
+        <p class="eyebrow" id="location-eyebrow">Nowcasting buat Bakti Jaya, Setu</p>
         <h1>Langitnya lagi ngomong apa?</h1>
         <p>
           Pilih tanda yang kamu lihat sekarang. Baca Awan mengubahnya jadi skor
@@ -31,6 +31,38 @@
 
     <main>
       <form id="observation-form" class="panel">
+        <section class="location-section">
+          <h2>Lokasi pengamatan</h2>
+          <div class="two-columns">
+            <label class="field">
+              Lokasi cepat
+              <select id="location-preset"></select>
+            </label>
+            <label class="field">
+              Cari kota / kecamatan
+              <span class="search-row">
+                <input id="location-search" type="search" placeholder="Contoh: Purwokerto" autocomplete="off" />
+                <button id="location-search-button" type="button">Cari</button>
+              </span>
+            </label>
+          </div>
+          <div id="location-results" class="location-results" aria-live="polite"></div>
+          <div class="location-actions">
+            <button id="use-gps" type="button" class="secondary">Pakai lokasi GPS</button>
+            <p id="location-status" class="location-status" aria-live="polite"></p>
+          </div>
+          <div class="location-summary">
+            <div>
+              <strong id="selected-location">Bakti Jaya, Setu</strong>
+              <small id="selected-region">Tangerang Selatan, Banten</small>
+            </div>
+            <small id="selected-coordinates"></small>
+          </div>
+          <div id="weather-support" class="weather-support" aria-live="polite">
+            Memuat data cuaca pendukung...
+          </div>
+        </section>
+
         <section>
           <h2>1. Bentuk awan</h2>
           <div class="choice-grid" data-name="cloudType">

@@ -127,8 +127,8 @@ h3 { margin: 24px 0 10px; }
 
 .field { display: grid; gap: 8px; font-weight: 700; }
 .field small { color: var(--muted); font-weight: 500; }
-select, input[type="range"] { width: 100%; }
-select {
+select, input[type="range"], input[type="search"] { width: 100%; }
+select, input[type="search"] {
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -137,6 +137,53 @@ select {
   font: inherit;
   font-weight: 500;
 }
+.search-row { display: flex; gap: 8px; }
+.search-row button { flex: 0 0 auto; padding: 12px 18px; }
+.location-results { display: grid; gap: 8px; margin-top: 12px; }
+.location-results:empty { margin-top: 0; }
+.location-result {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--wash);
+  color: var(--ink);
+  text-align: left;
+}
+.location-result small { display: block; margin-top: 2px; color: var(--muted); font-weight: 500; }
+.location-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+.location-status { margin: 0; color: var(--muted); line-height: 1.45; }
+.location-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #dff1fc;
+}
+.location-summary strong, .location-summary small { display: block; }
+.location-summary small { margin-top: 3px; color: var(--muted); }
+.weather-support {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.weather-stat {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--wash);
+}
+.weather-stat strong { display: block; color: var(--ink); font-size: 1.08rem; }
+.weather-stat span { font-size: 0.86rem; }
 .range-field { margin-bottom: 18px; }
 .range-field span { display: flex; justify-content: space-between; gap: 12px; }
 
